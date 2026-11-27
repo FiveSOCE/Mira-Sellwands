@@ -52,7 +52,7 @@ tasks.withType<JavaCompile>().configureEach {
     options.release.set(bytecodeJavaVersion.get())
 }
 
-tasks.jar { archiveFileName.set("MiraSellWands-${project.version}.jar") }
+tasks.jar { archiveFileName.set("MiraSellwands_1.18.2.jar") }
 
 
 tasks.processResources {
