@@ -74,7 +74,7 @@ public final class MiraSellWandsPlugin extends JavaPlugin implements Listener {
                         : "Transactional container selling, MiraShop pricing and audited wand identity ready");
 
         getServer().getPluginManager().registerEvents(this, this);
-        getLogger().info("MiraSellWands v" + getPluginMeta().getVersion() + " enabled.");
+        getLogger().info("MiraSellWands v" + getDescription().getVersion() + " enabled.");
     }
 
     @Override
