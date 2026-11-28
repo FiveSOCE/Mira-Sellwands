@@ -12,9 +12,9 @@ repositories {
     maven("https://jitpack.io")
 }
 
-val miraCoreVersion = "0.5.2"
-val miraCoreSha256 = "857611b2951a7a026ac7a9ec734e37f7764e33d84f05dec97a6736861d3af170"
-val miraCoreJar = layout.projectDirectory.file("libs/MiraCore-$miraCoreVersion.jar").asFile
+val miraCoreVersion = "0.6.1-1.18.2"
+val miraCoreSha256 = "91a1aacad3f1249877afdd5381d83998c33251bf08a30711f2a15c580feaee39"
+val miraCoreJar = layout.projectDirectory.file("libs/MiraCore_1.18.2.jar").asFile
 
 
 fun sha256(file: File): String {
@@ -26,7 +26,7 @@ val downloadMiraCore by tasks.registering {
     doLast {
         if (miraCoreJar.exists() && sha256(miraCoreJar) == miraCoreSha256) return@doLast
         miraCoreJar.parentFile.mkdirs()
-        URI("https://github.com/FiveSOCE/MIra-core/releases/download/v$miraCoreVersion/MiraCore-$miraCoreVersion.jar")
+        URI("https://github.com/FiveSOCE/Mira-core/releases/download/dev-1.18.2/MiraCore_1.18.2.jar")
             .toURL().openStream().use { input ->
                 miraCoreJar.outputStream().use { output -> input.copyTo(output) }
             }
