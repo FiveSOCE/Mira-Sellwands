@@ -416,7 +416,7 @@ public final class MiraSellWandsPlugin extends JavaPlugin implements Listener {
         ItemMeta meta = item.getItemMeta();
         String serial = UUID.randomUUID().toString();
 
-        meta.customName(Component.text("Sell Wand"));
+        meta.displayName(Component.text("Sell Wand"));
         meta.getPersistentDataContainer().set(wandKey, PersistentDataType.BYTE, (byte) 1);
         meta.getPersistentDataContainer().set(usesKey, PersistentDataType.INTEGER, uses);
         meta.getPersistentDataContainer().set(multiplierKey, PersistentDataType.DOUBLE, multiplier);
