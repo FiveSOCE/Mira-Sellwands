@@ -2,26 +2,18 @@
 
 Transaction-safe MiraShop container sell wands for the Mira ecosystem.
 
-The sections below cover version-specific downloads, dependencies, commands, permissions and plugin features for the Mira server ecosystem.
-
 ## Downloads and compatibility
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraSellwands_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Sellwands/releases/download/dev-1.18.2/MiraSellwands_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | Not published | [Check releases](https://github.com/FiveSOCE/Mira-Sellwands/releases) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | Not yet published | [Check releases](https://github.com/FiveSOCE/Mira-Sellwands/releases) |
 
-Install only one versioned JAR. A successful compilation is not a guarantee of in-game feature compatibility.
+**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
+
+**Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Sellwands/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Sellwands) · [All releases](https://github.com/FiveSOCE/Mira-Sellwands/releases)
-
-## Download
-
-**Latest compatibility release: v0.1.10**
-
-[**Download MiraSellWands-0.1.10.jar**](https://github.com/FiveSOCE/Mira-Sellwands/releases/download/v0.1.10/MiraSellWands-0.1.10.jar)
-
-[View all releases](https://github.com/FiveSOCE/Mira-Sellwands/releases)
 
 ## v0.1.6 MiraShop bridge fix
 
@@ -38,7 +30,7 @@ The MiraShop integration no longer hard-links MiraShop implementation classes th
 
 MiraSellWands provides transaction-safe container sell wands for the Mira Paper server suite. Players can right-click supported Bukkit containers to sell eligible contents at current MiraShop prices, including active sale-event pricing, with Vault payouts and persistent wand identities.
 
-## Requirements / Dependencies
+## Dependencies and installation
 
 - Paper 1.21.11
 - Java 21
