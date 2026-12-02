@@ -1,9 +1,10 @@
-name: MiraSellWands
+name: ValkyriaSellWands
+provides: [MiraSellWands]
 version: ${version}
-main: gg.mira.sellwands.MiraSellWandsPlugin
+main: gg.valkyria.sellwands.ValkyriaSellWandsPlugin
 api-version: '1.21'
 author: FiveSOCE
-description: Transaction-safe MiraShop container sell wands for the Mira ecosystem.
+description: Transaction-safe MiraShop container sell wands for the Valkyria ecosystem.
 depend: [MiraCore]
 softdepend: [MiraShop, MiraCollectors, Vault, MiraCosmetics]
 commands:
@@ -14,3 +15,13 @@ commands:
 permissions:
   mirasellwands.use: {default: true}
   mirasellwands.admin: {default: op}
+
+  valkyriasellwands.use:
+    default: false
+    children:
+      mirasellwands.use: true
+
+  valkyriasellwands.admin:
+    default: false
+    children:
+      mirasellwands.admin: true

@@ -1,4 +1,4 @@
-# MiraSellWands
+# ValkyriaSellWands
 
 Transaction-safe MiraShop container sell wands for the Mira ecosystem.
 
@@ -6,14 +6,14 @@ Transaction-safe MiraShop container sell wands for the Mira ecosystem.
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraSellwands_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Sellwands/releases/download/dev-1.18.2/MiraSellwands_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | Not yet published | [Check releases](https://github.com/FiveSOCE/Mira-Sellwands/releases) |
+| **Paper 1.18.2** | 17 | `MiraSellwands_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Sellwands/releases/download/dev-1.18.2/MiraSellwands_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaSellWands_1.21.11-26.3.jar` | [Build status](https://github.com/FiveSOCE/Valkyria-Sellwands/actions) |
 
-**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
+**Build status:** Modern rebrand CI and release verification pending. In-game testing remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Sellwands/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Sellwands) · [All releases](https://github.com/FiveSOCE/Mira-Sellwands/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Sellwands/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Sellwands) · [All releases](https://github.com/FiveSOCE/Valkyria-Sellwands/releases)
 
 ## v0.1.6 MiraShop bridge fix
 
@@ -23,12 +23,12 @@ The MiraShop integration no longer hard-links MiraShop implementation classes th
 
 - MiraShop is now a soft bootstrap dependency.
 - All MiraShop API linkage is isolated behind an optional bridge.
-- MiraSellWands loads in a degraded state when MiraShop is absent instead of being rejected by Paper.
+- ValkyriaSellWands loads in a degraded state when MiraShop is absent instead of being rejected by Paper.
 - Actual selling remains disabled until MiraShop is available.
 
-# MiraSellWands
+# ValkyriaSellWands
 
-MiraSellWands provides transaction-safe container sell wands for the Mira Paper server suite. Players can right-click supported Bukkit containers to sell eligible contents at current MiraShop prices, including active sale-event pricing, with Vault payouts and persistent wand identities.
+ValkyriaSellWands provides transaction-safe container sell wands for the Mira Paper server suite. Players can right-click supported Bukkit containers to sell eligible contents at current MiraShop prices, including active sale-event pricing, with Vault payouts and persistent wand identities.
 
 ## Dependencies and installation
 
@@ -44,22 +44,22 @@ MiraSellWands provides transaction-safe container sell wands for the Mira Paper 
 v0.1.6 fixes a plugin-recognition/bootstrap issue.
 
 - Vault is no longer a hard `plugin.yml` dependency.
-- Vault API classes are isolated behind an optional economy bridge, so Paper can recognize and enable MiraSellWands even when Vault is absent or unavailable during dependency resolution.
-- Without a compatible Vault economy provider, MiraSellWands loads in a degraded state and selling is disabled with a clear message.
+- Vault API classes are isolated behind an optional economy bridge, so Paper can recognize and enable ValkyriaSellWands even when Vault is absent or unavailable during dependency resolution.
+- Without a compatible Vault economy provider, ValkyriaSellWands loads in a degraded state and selling is disabled with a clear message.
 - The build now targets MiraCore 0.4.1 and MiraShop 0.1.12.
 - Release publishing is restricted to explicit `release/**` branches.
 
-## How MiraSellWands Works
+## How ValkyriaSellWands Works
 
 Each wand has persistent PDC identity data: a unique serial, remaining uses and payout multiplier. Use `-1` for unlimited uses.
 
-v0.1.1 makes the sell operation transactional. MiraSellWands first scans and prices a snapshot of the container without changing it. Vault must successfully accept the complete payout before the container is mutated. If the inventory mutation unexpectedly fails after the deposit, MiraSellWands attempts an immediate Vault rollback and records the fault in the server log.
+v0.1.1 makes the sell operation transactional. ValkyriaSellWands first scans and prices a snapshot of the container without changing it. Vault must successfully accept the complete payout before the container is mutated. If the inventory mutation unexpectedly fails after the deposit, ValkyriaSellWands attempts an immediate Vault rollback and records the fault in the server log.
 
 MiraShop remains the pricing authority. Current sale-event pricing is used, and successful sales feed MiraShop economy statistics using the actual multiplied payout.
 
 ## Custom Item Safety
 
-Custom Mira items are not treated as ordinary material stock. MiraSellWands checks registered MiraShop custom templates before generic material entries. Generic selling only accepts a plain ItemStack matching a fresh vanilla stack of that material, preventing named, enchanted, damaged, PDC-backed, custom-model or otherwise modified items from being silently sold as generic stock.
+Custom Mira items are not treated as ordinary material stock. ValkyriaSellWands checks registered MiraShop custom templates before generic material entries. Generic selling only accepts a plain ItemStack matching a fresh vanilla stack of that material, preventing named, enchanted, damaged, PDC-backed, custom-model or otherwise modified items from being silently sold as generic stock.
 
 ## Commands
 
@@ -110,3 +110,7 @@ Default tiers:
 A use is consumed **only after** the Vault payout succeeds and the container mutation completes. Failed/empty sales do not burn charges.
 
 Other Mira plugins can create configured tier wands through `SellWandsApi#createTier(String)`.
+
+## Migration compatibility
+
+Legacy `mirasellwands` item metadata keys, Java event classes, permissions and shop/collector integrations remain supported. Existing data is copied without overwriting files. Back up both data directories and never install both JARs. Test existing wands before production deployment.

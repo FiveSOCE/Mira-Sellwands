@@ -29,7 +29,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.*;
 
-public final class MiraSellWandsPlugin extends JavaPlugin implements Listener {
+public class MiraSellWandsPlugin extends JavaPlugin implements Listener {
     private NamespacedKey wandKey;
     private NamespacedKey usesKey;
     private NamespacedKey multiplierKey;
@@ -49,11 +49,11 @@ public final class MiraSellWandsPlugin extends JavaPlugin implements Listener {
         saveDefaultConfig();
 
         core = MiraCoreProvider.require();
-        wandKey = new NamespacedKey(this, "sell_wand");
-        usesKey = new NamespacedKey(this, "uses");
-        multiplierKey = new NamespacedKey(this, "multiplier");
-        serialKey = new NamespacedKey(this, "serial");
-        tierKey = new NamespacedKey(this, "tier");
+        wandKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirasellwands:sell_wand"));
+        usesKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirasellwands:uses"));
+        multiplierKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirasellwands:multiplier"));
+        serialKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirasellwands:serial"));
+        tierKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirasellwands:tier"));
 
         shop = createShopBridge();
         economy = createEconomyBridge();
@@ -74,7 +74,7 @@ public final class MiraSellWandsPlugin extends JavaPlugin implements Listener {
                         : "Transactional container selling, MiraShop pricing and audited wand identity ready");
 
         getServer().getPluginManager().registerEvents(this, this);
-        getLogger().info("MiraSellWands v" + getPluginMeta().getVersion() + " enabled.");
+        getLogger().info("ValkyriaSellWands v" + getPluginMeta().getVersion() + " enabled.");
     }
 
     @Override
